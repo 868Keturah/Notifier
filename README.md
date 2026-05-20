@@ -95,7 +95,7 @@ If your toast appears with a title like `{1AC14E77-02C3-4G1D-B744-2IB1VE5108B7}\
 
 The script handles this automatically by registering a custom **AppID** under `HKCU:\Software\Classes\AppUserModelId\` on first run. This:
 
-- Writes only to the current user's registry hive — no admin rights required
+- Writes only to the current user's registry hive - no admin rights required
 - Sets the friendly name from `$AppDisplayName` (default: "General Alert")
 - Makes the app appear separately in **Settings → System → Notifications**
 
@@ -143,11 +143,11 @@ powershell.exe -ExecutionPolicy Bypass -File "C:\Projects\Notify-Debug.ps1"
 ## How It Works
 
 1. **Registers an AppID** under `HKCU:\Software\Classes\AppUserModelId\` so Windows displays a friendly app name on the toast.
-2. **Loads WinRT assemblies** (`Windows.UI.Notifications` and `Windows.Data.Xml.Dom`) — these ship with modern Windows and don't require any installation.
+2. **Loads WinRT assemblies** (`Windows.UI.Notifications` and `Windows.Data.Xml.Dom`) - these ship with modern Windows and don't require any installation.
 3. **Builds the toast XML** with the configured title, body, attribution, action button, and reminder sound.
 4. **Shows the toast** via the registered notifier.
 5. **Falls back to a `NotifyIcon` BalloonTip** if WinRT isn't available (old systems or restricted environments).
 
 ## License
 
-MIT — use, modify, and share freely.
+MIT - use, modify, and share freely.
