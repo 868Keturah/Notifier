@@ -2,7 +2,7 @@
 
 A lightweight PowerShell script that triggers a Windows 10/11 toast notification with a clickable action button. The notification opens a configurable URL when clicked.
 
-Originally built as a punch-in reminder, generalised here for any "click-to-open" notification use case — IT alerts, deadline reminders, internal portal links, training nudges, daily check-ins, etc.
+Originally built as a punch-in reminder, generalised here for any "click-to-open" notification use case - IT alerts, deadline reminders, internal portal links, training nudges, daily check-ins, etc.
 
 ## Features
 
@@ -12,7 +12,7 @@ Originally built as a punch-in reminder, generalised here for any "click-to-open
 - Reminder sound
 - BalloonTip fallback for older Windows builds
 - No admin rights required
-- No external dependencies — pure PowerShell 5.1+
+- No external dependencies - pure PowerShell 5.1+
 
 ## Requirements
 
@@ -21,7 +21,7 @@ Originally built as a punch-in reminder, generalised here for any "click-to-open
 
 ## Quick Start
 
-1. Download `Notify.ps1` to a local folder (e.g. `C:\Scripts\`).
+1. Download `Notify.ps1` to a local folder (e.g. `C:\Projects\`).
 2. Open `Notify.ps1` in a text editor and edit the **CONFIGURATION** block at the top:
 
    ```powershell
@@ -38,7 +38,7 @@ Originally built as a punch-in reminder, generalised here for any "click-to-open
 3. Run the script:
 
    ```powershell
-   powershell.exe -ExecutionPolicy Bypass -File "C:\Scripts\Notify.ps1"
+   powershell.exe -ExecutionPolicy Bypass -File "C:\Projects\Notify.ps1"
    ```
 
 The toast should appear within a second or two. Clicking the toast body or the action button opens the configured URL in the default browser.
@@ -68,7 +68,7 @@ Your PowerShell execution policy (likely from a Group Policy at work) is prevent
 
 **One-time bypass (recommended):**
 ```powershell
-powershell.exe -ExecutionPolicy Bypass -File "C:\Scripts\Notify.ps1"
+powershell.exe -ExecutionPolicy Bypass -File "C:\Projects\Notify.ps1"
 ```
 
 **For the current PowerShell session only:**
@@ -91,7 +91,7 @@ powershell.exe -ExecutionPolicy Bypass -File "$env:USERPROFILE\Desktop\Notify.ps
 
 ### Tip 2: Notification title shows a long character string
 
-If your toast appears with a title like `{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\WindowsPowerShell\v1.0\powershell.exe` instead of a clean app name, it means PowerShell isn't registered as a proper notification source on your machine.
+If your toast appears with a title like `{1AC14E77-02C3-4G1D-B744-2IB1VE5108B7}\WindowsPowerShell\v1.0\powershell.exe` instead of a clean app name, it means PowerShell isn't registered as a proper notification source on your machine.
 
 The script handles this automatically by registering a custom **AppID** under `HKCU:\Software\Classes\AppUserModelId\` on first run. This:
 
@@ -120,7 +120,7 @@ If you run the script and the console output looks like this:
 [11] Toast Show() called successfully
 ```
 
-…but you don't see a pop-up on screen, then the script worked perfectly — Windows just suppressed the visual banner. Check in this order:
+…but you don't see a pop-up on screen, then the script worked perfectly - Windows just suppressed the visual banner. Check in this order:
 
 1. **Press `Win + N`** to open Action Center. If your toast is sitting there, the script is firing correctly and Windows simply didn't pop it on screen.
 
@@ -128,7 +128,7 @@ If you run the script and the console output looks like this:
 
 3. **Notifications are globally off.** Go to **Settings → System → Notifications** and make sure the top toggle is **On**.
 
-4. **Notification banners are off for this app specifically.** In the same Settings page, scroll to "Notifications from apps and other senders," find your app (e.g. "General Alert"), and confirm that **"Show notification banners"** is checked. If only "Show notifications in notification center" is on, your toast will arrive silently in Action Center without ever popping on screen — this is the most common cause.
+4. **Notification banners are off for this app specifically.** In the same Settings page, scroll to "Notifications from apps and other senders," find your app (e.g. "General Alert"), and confirm that **"Show notification banners"** is checked. If only "Show notifications in notification center" is on, your toast will arrive silently in Action Center without ever popping on screen - this is the most common cause.
 
 5. **Running PowerShell as Administrator.** Elevated PowerShell sessions often can't deliver toasts to the regular user session. Run the script from a non-elevated PowerShell window.
 
@@ -137,7 +137,7 @@ If you run the script and the console output looks like this:
 If you want step-by-step diagnostics like the output shown in Tip 3 above, use `Notify-Debug.ps1` (included in this repo). It prints each stage with coloured output so you can see exactly where any failure occurs.
 
 ```powershell
-powershell.exe -ExecutionPolicy Bypass -File "C:\Scripts\Notify-Debug.ps1"
+powershell.exe -ExecutionPolicy Bypass -File "C:\Projects\Notify-Debug.ps1"
 ```
 
 ## How It Works
